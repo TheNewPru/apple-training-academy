@@ -11,28 +11,28 @@ window.ACADEMY.activities = [
         "prompt": "What should you establish first?",
         "options": [
           "Which task and on-screen content are difficult to see",
-          "How much iCloud storage is free",
-          "Which users know the Wi-Fi password"
+          "Whether the display passed Diagnostics last year",
+          "Whether increasing text size in one app solves every screen"
         ],
         "answer": 0,
         "explanations": [
           "Ask the user what they want to read and how they prefer to interact. Magnification, spoken feedback and text size serve different needs.",
-          "Cloud capacity does not reveal which accessibility adjustment fits the user.",
-          "Network authentication is independent of reading the screen."
+          "A hardware test is more relevant to a display defect. The user is asking for an adjustment that fits their vision and task.",
+          "Text size can help, but some content will need magnification. Establish which content is difficult first."
         ]
       },
       {
         "prompt": "Text enlargement helps in supported apps, but the user also needs to magnify an image. Which setting is worth trying with them?",
         "options": [
-          "Background App Refresh",
+          "A larger Dynamic Type setting alone",
           "Zoom in Accessibility",
-          "VPN"
+          "Turning on spoken feedback without asking the user"
         ],
         "answer": 1,
         "explanations": [
-          "Background refresh does not enlarge content.",
+          "Text scaling can enlarge supported type, but does not magnify the image in this case.",
           "Accessibility Zoom can magnify the screen. Practice turning it on and off with the user and verify the actual task.",
-          "VPN controls network connectivity."
+          "Spoken feedback may suit a different goal. The user asked specifically to magnify visual content."
         ]
       }
     ],
@@ -226,14 +226,14 @@ window.ACADEMY.activities = [
       {
         "prompt": "What do you establish first?",
         "options": [
-          "Whether every user on the Mac has the same needs",
-          "Whether the user would prefer a different wallpaper",
+          "Whether the keyboard’s repeat rate is slower than the Mac default",
+          "Whether the user already knows the standard Finder shortcuts",
           "The specific task, preferred input and controls they need to reach"
         ],
         "answer": 2,
         "explanations": [
-          "Accessibility settings should match the actual user's task.",
-          "Wallpaper alone cannot supply navigation.",
+          "Repeat rate matters if repeated keystrokes cause the difficulty. First identify the controls and task the user needs to complete.",
+          "Shortcut familiarity may help within Finder. The task may involve other apps or dialogs, so establish the specific navigation goal first.",
           "A concrete task lets you compare input options meaningfully."
         ]
       },
@@ -241,14 +241,14 @@ window.ACADEMY.activities = [
         "prompt": "The user wants to navigate controls by keyboard. Which test fits?",
         "options": [
           "Try Full Keyboard Access with the user and verify the complete task",
-          "Erase saved Wi-Fi networks",
-          "Force Quit Finder repeatedly"
+          "Increase key-repeat speed and have the user type a paragraph",
+          "Enable larger pointer size and test a mouse-driven dialog"
         ],
         "answer": 0,
         "explanations": [
           "Use a reversible accessibility adjustment and a user-led task test.",
-          "Network state is unrelated to keyboard control navigation.",
-          "Process restarts do not configure accessible navigation."
+          "Typing rate tests text entry, whereas the user needs to reach and activate interface controls.",
+          "A larger pointer can help someone locate it visually. This user specifically wants to operate controls using the keyboard."
         ]
       }
     ],
@@ -583,41 +583,41 @@ window.ACADEMY.activities = [
         "prompt": "Which evidence would you inspect before shipping a replacement?",
         "options": [
           "The serial's assignment to the correct management service",
-          "The employee's iCloud free space",
-          "The available FileVault key"
+          "The assigned work apps shown in the management console",
+          "The last check-in for a different Mac in the same order"
         ],
         "answer": 0,
         "explanations": [
           "Assignment connects the purchased Mac to its intended service.",
-          "Cloud storage does not determine setup-time enrollment.",
-          "A disk recovery credential does not assign an enrollment service."
+          "App scope becomes relevant once a device is enrolled. It cannot establish whether Apple will direct this serial to the intended service during setup.",
+          "A working peer can reveal a service-wide issue, but cannot confirm how this particular serial is assigned."
         ]
       },
       {
         "prompt": "The serial is assigned properly. The service synchronized it, but shows no enrollment configuration. What needs attention?",
         "options": [
-          "A managed app license",
+          "The configuration profile for staff Wi-Fi after enrollment",
           "The Automated Device Enrollment configuration for this Mac",
-          "A standard user's login password"
+          "The device group that receives the first required app"
         ],
         "answer": 1,
         "explanations": [
-          "App licensing comes after enrollment.",
+          "A managed Wi-Fi profile supplies network settings to an enrolled device. The service still needs instructions for this Mac’s initial enrollment.",
           "Assign the correct enrollment configuration and verify required enrollment and removal settings.",
-          "Changing a password cannot supply the missing configuration."
+          "The group controls later app delivery. It does not supply the missing setup-time enrollment configuration."
         ]
       },
       {
         "prompt": "On the next authorized setup, what demonstrates successful deployment?",
         "options": [
-          "The Mac can load a public website",
-          "A personal Apple Account was created",
+          "The Mac appears in the organization’s purchase history",
+          "The management console shows a synchronized serial awaiting enrollment",
           "The expected enrollment appeared and the device checked in with the intended service"
         ],
         "answer": 2,
         "explanations": [
-          "Internet access alone is insufficient.",
-          "A personal Apple Account is not required proof of enrollment.",
+          "Purchase history establishes the asset’s origin. It can still appear there without completing enrollment.",
+          "Synchronization shows that IT can assign a configuration. It does not show the Mac has contacted the service after setup.",
           "Pair the user's setup observation with the service-side device record."
         ]
       }
@@ -644,29 +644,29 @@ window.ACADEMY.activities = [
       {
         "prompt": "What is the highest-value first question?",
         "options": [
-          "Did you replace the Wi-Fi router?",
+          "Can you open the work mail server’s web sign-in page?",
           "What changed in the work account or device-management settings?",
-          "Is iCloud Photos full?"
+          "Did your employer recently change its mail server certificate?"
         ],
         "answer": 1,
         "explanations": [
-          "Personal mail working weakens the case for a broad link problem.",
+          "That can distinguish a service outage from a mail-client issue once you know whether the work account is still configured.",
           "Changes to enrollment can remove the configuration that provided work mail.",
-          "Photos capacity has little connection to one removed work account."
+          "A certificate problem can prevent an existing account from connecting. First establish why the work account itself disappeared."
         ]
       },
       {
         "prompt": "The user removed the work enrollment yesterday. What do you do?",
         "options": [
           "Follow the approved reenrollment process and verify mail access",
-          "Reset all network settings",
-          "Tell the user to erase all personal content"
+          "Add the work mailbox manually using its server address",
+          "Ask the mail administrator to rebuild the server-side mailbox"
         ],
         "answer": 0,
         "explanations": [
           "Reenrollment can redeliver work settings after identity checks.",
-          "A network reset does not restore managed credentials.",
-          "An erase creates data loss without addressing the missing management relationship."
+          "Manual setup may be appropriate for a personal mail service. This mailbox depended on managed credentials and settings.",
+          "A missing server mailbox needs server evidence. Removing enrollment already explains why its device configuration disappeared."
         ]
       }
     ],
@@ -691,29 +691,29 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which test best distinguishes an assignment issue from a deployment failure?",
         "options": [
-          "Replace the user's Mac",
-          "Renew every organization credential",
+          "Compare the app’s hardware requirements with this Mac’s configuration",
+          "Compare free disk space on the five Macs",
           "Check this Mac's group membership, assignment and reported install status"
         ],
         "answer": 2,
         "explanations": [
-          "Replacement discards evidence.",
-          "An indiscriminate credential change could disrupt working devices.",
+          "Compatibility helps explain a failed installation after delivery. It cannot show whether the service assigned the app to this Mac.",
+          "Storage can explain an installation failure. Assignment and install status first distinguish a failed install from a missing assignment.",
           "The four working peers provide a useful baseline for scope, license and device status."
         ]
       },
       {
         "prompt": "The affected Mac never received the assignment. Its inventory shows a different department tag. Next action?",
         "options": [
-          "Erase the device",
+          "Retry the installer from the service’s deployment history",
           "Correct the verified scope and confirm a new install status",
-          "Start troubleshooting app crashes"
+          "Review the app’s package signature and installer logs"
         ],
         "answer": 1,
         "explanations": [
-          "Erasing cannot correct a server-side group definition.",
+          "A retry is useful after an assigned installation fails. The device has no assignment to retry.",
           "Correct the authoritative assignment and confirm both delivery status and the user's launch test.",
-          "There is no installed copy to crash."
+          "A bad package can fail on a recipient. This Mac has not been selected to receive it."
         ]
       }
     ],
@@ -1111,27 +1111,27 @@ window.ACADEMY.activities = [
         "prompt": "Which comparison isolates the account boundary?",
         "options": [
           "Compare account, service access and managed-app context on both devices",
-          "Reset both Apple Account passwords",
-          "Remove the personal account"
+          "Compare free device storage and recent sync times on both devices",
+          "Compare the version of the Files app and the network used on each device"
         ],
         "answer": 0,
         "explanations": [
           "This compares the work context that owns the file.",
-          "Both accounts can authenticate, and a reset does not assign the missing service.",
-          "Removing the personal account risks disrupting unrelated data."
+          "Capacity and timing can explain delayed downloads after you know the same work account and service own the file.",
+          "Those details help investigate a client or transport fault. They do not establish which account’s storage is in view."
         ]
       },
       {
         "prompt": "IT confirms the work service was restricted for this user group. What closes the case?",
         "options": [
-          "An unrelated personal file syncs",
-          "The device restarts",
+          "The management console shows the revised policy as assigned",
+          "The user can sign in successfully to the work account",
           "The authorized work service can retrieve and update the intended file"
         ],
         "answer": 2,
         "explanations": [
-          "Personal data uses a separate context.",
-          "Restarting alone does not establish access.",
+          "Assignment is an important intermediate check. It cannot prove the employee’s device received the policy and can access the work file.",
+          "Authentication can succeed while access to one iCloud service or shared file remains restricted.",
           "Test the user's actual work task after the intended policy change."
         ]
       }
@@ -1349,29 +1349,29 @@ window.ACADEMY.activities = [
       {
         "prompt": "What is the most specific evidence to collect?",
         "options": [
-          "The number of installed photos",
+          "Compare the installed iPadOS builds on the two devices",
           "Expected Setup Assistant panes in the enrollment configuration",
-          "A sysdiagnose from every iPad"
+          "Review activation connectivity on the corporate Wi-Fi network"
         ],
         "answer": 1,
         "explanations": [
-          "Photo count does not configure setup.",
+          "Software version can change available panes. The enrollment configuration more directly shows whether IT deliberately skipped this particular pane.",
           "Managed setup can omit selected panes according to organization policy.",
-          "Broad diagnostics add effort before checking the likely cause."
+          "Activation connectivity matters when setup stops. This iPad completed setup and skipped a specific question."
         ]
       },
       {
         "prompt": "The organization intentionally skips that pane. What should the handoff explain?",
         "options": [
           "How the intended policy affects setup and where the setting can be managed afterward, if allowed",
-          "That the display needs repair",
-          "That all iPads with the same OS show identical setup"
+          "How to register the iPad with the activation service again",
+          "How to migrate settings from the personal iPad as the next setup step"
         ],
         "answer": 0,
         "explanations": [
           "This connects the observed experience to a verified policy.",
-          "The display rendered the other panes.",
-          "Ownership and management can change the setup flow."
+          "Repeat activation helps some activation failures. The organization confirmed the device completed its intended setup sequence.",
+          "Migration transfers eligible content and settings. It does not explain a pane that organizational policy intentionally omitted."
         ]
       }
     ],
@@ -1486,28 +1486,28 @@ window.ACADEMY.activities = [
         "prompt": "Which detail identifies the needed credential?",
         "options": [
           "The password originally set to encrypt the Finder backup",
-          "The screen lock code of the new phone",
-          "The Wi-Fi password"
+          "The passcode used to unlock the source iPhone",
+          "The Apple Account credential used for the iCloud backup"
         ],
         "answer": 0,
         "explanations": [
           "The local backup has its own encryption credential.",
-          "The new device passcode does not decrypt an earlier backup.",
-          "Wi-Fi credentials authenticate the network connection."
+          "A device passcode authorizes certain on-device operations. The previously encrypted computer backup has its own password.",
+          "That credential belongs to the cloud restore path. This prompt is specifically for the encrypted Finder copy."
         ]
       },
       {
         "prompt": "The backup password cannot be recovered through approved storage. What evidence do you seek before choosing another restore source?",
         "options": [
-          "The Mac's accent color",
+          "Whether Finder still lists the locked backup under Manage Backups",
           "The latest verified iCloud backup and the account that can access it",
-          "Whether Finder can change the old backup password retroactively"
+          "The last time the Mac itself completed a Time Machine backup"
         ],
         "answer": 1,
         "explanations": [
-          "Appearance is unrelated.",
+          "The listing confirms the copy exists. Its presence cannot make it a usable alternate source without the encryption password.",
           "Confirm available recovery points, eligibility and the user's priorities before selecting a different copy.",
-          "Changing future backup settings does not decrypt the existing copy."
+          "That might help locate another computer backup, but copying the same encrypted archive preserves its password requirement."
         ]
       }
     ],
@@ -1699,28 +1699,28 @@ window.ACADEMY.activities = [
       {
         "prompt": "Finder offers Update and Restore. Which should you discuss first?",
         "options": [
-          "Restore immediately",
+          "Restore from Finder and then look for a cloud photo library",
           "Update and confirm available backups",
-          "Erase the paired Mac"
+          "Back up the iPhone in Finder while it is on the recovery screen"
         ],
         "answer": 1,
         "explanations": [
-          "Restore erases the phone.",
+          "Restore erases local data. First establish the available recovery copies and try the offered data-preserving option when appropriate.",
           "Update attempts an OS reinstall with data retention, and backup status informs further decisions.",
-          "The paired Mac is a recovery tool, not the target."
+          "Finder can make backups when the device starts normally and authorizes access. The recovery screen offers Update or Restore, so verify any existing backup separately."
         ]
       },
       {
         "prompt": "Update fails repeatedly. What determines whether to proceed with a restore?",
         "options": [
-          "The technician's available time",
-          "Finder listing the button",
+          "The device’s eligibility for the current signed operating system",
+          "Whether the same error also occurs on a second computer",
           "Verified recovery copies and the owner's informed authorization"
         ],
         "answer": 2,
         "explanations": [
-          "Time pressure does not establish acceptable loss.",
-          "Availability of a button says nothing about the user's data.",
+          "Compatibility helps assess whether a restore can run. It does not tell you what data will survive or whether the owner accepts the loss.",
+          "A second computer can help isolate a repeated update failure. It cannot establish permission to erase the owner’s data.",
           "A restore is a distinct destructive decision; establish what can be recovered first."
         ]
       }
@@ -1955,28 +1955,28 @@ window.ACADEMY.activities = [
         "prompt": "What inference is justified?",
         "options": [
           "A difference in the normal startup environment is involved",
-          "The logic board is certainly damaged",
-          "The user data has been erased"
+          "The latest macOS update definitely introduced the failure",
+          "The login keychain must be damaged"
         ],
         "answer": 0,
         "explanations": [
           "Safe mode changes startup conditions and narrows the investigation.",
-          "The evidence does not prove a hardware fault.",
-          "Opening the document directly contradicts that claim."
+          "Safe mode changes several startup conditions. The observation does not isolate an update as the cause.",
+          "A keychain fault can cause login prompts, but success under changed startup conditions does not isolate the keychain."
         ]
       },
       {
         "prompt": "Which next test is most informative?",
         "options": [
-          "Reinstall the OS without recording anything",
+          "Run Apple Diagnostics before comparing startup software",
           "Identify a recent startup item, disable it with authorization, and repeat normal login",
-          "Reset networking nationwide"
+          "Repair the startup volume before examining recent login changes"
         ],
         "answer": 1,
         "explanations": [
-          "A reinstall would discard helpful diagnostic differences.",
+          "Hardware diagnostics are useful for suspected hardware faults. The mode-dependent failure gives you a more specific software comparison first.",
           "Change one condition and repeat the failing task.",
-          "Network-wide changes exceed the evidence and scope."
+          "Disk repair fits volume errors. Here, normal and safe startup differ while the same file remains readable."
         ]
       }
     ],
@@ -2266,27 +2266,27 @@ window.ACADEMY.activities = [
         "prompt": "Which recovery plan fits a suspected firmware fault?",
         "options": [
           "Use the documented revive workflow first",
-          "Erase its internal disk from another machine",
-          "Replace all user accounts"
+          "Begin with a firmware restore and restore files from the most recent backup",
+          "Try a standard macOS reinstall in Recovery before checking firmware recovery"
         ],
         "answer": 0,
         "explanations": [
           "A supported firmware revive attempts preservation. Check requirements for the specific model.",
-          "Erasing first sacrifices data and may not address firmware.",
-          "Login accounts do not repair firmware."
+          "Restore erases the target. No current backup has been verified, and a supported revive can preserve data.",
+          "A reinstall is appropriate when Recovery can start. The case describes an unresponsive Mac with a suspected firmware fault."
         ]
       },
       {
         "prompt": "The revive succeeds and startup options appear. What proves user recovery?",
         "options": [
-          "The cable is unplugged",
-          "Storage capacity matches the specification",
+          "The helper Mac reports that the firmware operation completed",
+          "Disk Utility in Recovery lists the expected internal volume",
           "A normal boot succeeds and the user can open representative data"
         ],
         "answer": 2,
         "explanations": [
-          "Cable removal only ends the connection.",
-          "Capacity alone does not establish readable content.",
+          "Completion confirms the tool finished its task. It does not establish that the normal user session and files are usable.",
+          "Visibility is encouraging but cannot prove normal startup or that the user can actually open the needed data.",
           "Verify function and data with the user, then address backup coverage."
         ]
       }
@@ -2497,28 +2497,28 @@ window.ACADEMY.activities = [
         "prompt": "Which difference do you test first?",
         "options": [
           "Effective management update policy and current build",
-          "The wallpaper on each iPad",
-          "Whether the user's Mac runs FileVault"
+          "The free storage on each device",
+          "The last time each device installed a managed app"
         ],
         "answer": 0,
         "explanations": [
           "Compare the conditions that control release visibility.",
-          "Wallpaper has no such effect.",
-          "The user's Mac disk encryption does not govern the iPad offer."
+          "Storage matters for downloading and installing a release. The question is why different releases are offered to otherwise comparable managed devices.",
+          "App installation can indicate some management activity. It does not identify an update deferral or the currently installed build."
         ]
       },
       {
         "prompt": "One group has an intentional deferral. How do you respond?",
         "options": [
-          "Remove management",
+          "Schedule a computer-based update for the deferred group",
           "Document the expected availability and verify the assigned policy with IT",
-          "Keep restarting until the upgrade appears"
+          "Troubleshoot the content cache as a missing download"
         ],
         "answer": 1,
         "explanations": [
-          "Unenrollment disrupts organizational controls.",
+          "A computer update can help with a failing normal update path. Here the current delay matches intentional management policy.",
           "Record the scope and intended timing; escalate only if observed behavior conflicts with policy.",
-          "Repeated rebooting does not change the deferral."
+          "Caching can affect download efficiency after a release is available. It does not explain a verified policy deferral."
         ]
       }
     ],
@@ -2707,14 +2707,14 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which view gives relevant evidence?",
         "options": [
-          "The iCloud payment history",
-          "The Mac's drive report",
+          "The iCloud storage categories for Backups and Photos",
+          "The size and date of the iPhone’s last backup",
           "iPhone Storage and its largest local categories"
         ],
         "answer": 2,
         "explanations": [
-          "Payment history does not show local space.",
-          "This is a phone installation.",
+          "Those categories show cloud usage. Buying cloud capacity does not itself free the local space required by the installer.",
+          "Backup details matter before moving data, but they do not show which local categories are consuming the phone’s storage now.",
           "The installer needs free space on the phone."
         ]
       },
@@ -2722,14 +2722,14 @@ window.ACADEMY.activities = [
         "prompt": "A large unused app has important documents. Which option deserves investigation?",
         "options": [
           "Offloading the app after reviewing its retained documents and reinstall availability",
-          "Permanently deleting every app and document",
-          "Erasing iCloud Drive"
+          "Delete and reinstall the app to clear its local data",
+          "Turn on optimized photo storage before measuring the app’s size"
         ],
         "answer": 0,
         "explanations": [
           "Offloading can remove app code while retaining its documents and data. Confirm the expected space savings.",
-          "Blanket deletion risks data loss.",
-          "Cloud changes can propagate and do not directly target app code."
+          "Deletion can remove the documents the user wants to keep. Establish how they are stored and protected before considering it.",
+          "Photo optimization can help when photos consume space. It does not address the identified app or verify that its important documents are retained."
         ]
       }
     ],
@@ -2755,28 +2755,28 @@ window.ACADEMY.activities = [
         "prompt": "Which side's receiving configuration matters for the failing direction?",
         "options": [
           "Nia's receiving settings and whether Lee matches her contacts",
-          "Lee's device storage only",
-          "The internet provider's DNS"
+          "Lee’s receiving visibility and whether Nia matches his contacts",
+          "Whether Lee has enough free space to receive Nia’s next file"
         ],
         "answer": 0,
         "explanations": [
           "For this transfer, Nia is the receiver; Contacts Only depends on the sender's matching account details.",
-          "Device capacity does not explain receiver discovery by itself.",
-          "Nearby discovery is not diagnosed by changing public DNS."
+          "Lee’s receiving settings matter for the direction that already works. Lee is the sender on the failing transfer.",
+          "Receiver storage can matter during delivery. The failing direction makes Nia the receiver, and detection should be checked first."
         ]
       },
       {
         "prompt": "A brief authorized change in visibility lets Lee's device see Nia. How do you preserve the user's preference?",
         "options": [
-          "Leave broad discovery on permanently",
+          "Use Everyone for 10 Minutes as the permanent operating procedure",
           "Disable Bluetooth",
-          "Correct the contact identity, restore Contacts Only and retest"
+          "Change Lee’s receiving setting to Contacts Only and retry"
         ],
         "answer": 1,
         "explanations": [
-          "A temporary discovery test need not become permanent.",
+          "Temporary visibility helped diagnose the issue, but repeating it leaves the requested Contacts Only behavior unverified.",
           "Bluetooth supports discovery.",
-          "This isolates identity matching and validates the desired final setting."
+          "Lee is the sender in this failing direction. His receiving setting cannot correct the contact match on Nia’s device."
         ]
       }
     ],
@@ -2993,28 +2993,28 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which value should the administrator inspect?",
         "options": [
-          "The Ethernet address of the access point",
+          "The private Wi-Fi address listed for the Staff network",
           "The private Wi-Fi address shown for the Lab network",
-          "The phone's public IP on Staff"
+          "The hardware Wi-Fi address under the iPhone’s device information"
         ],
         "answer": 1,
         "explanations": [
-          "The access point address does not identify the client.",
+          "This is the value already registered in error. A private address can differ by network, so Staff is the wrong reference.",
           "The phone can use distinct addresses for distinct networks.",
-          "A public IP is not a Wi-Fi client MAC address."
+          "That identifies the physical radio. When the iPhone uses a private address for Lab, the network sees the private address instead."
         ]
       },
       {
         "prompt": "The Lab network requires a stable registration. What is the best policy-aware resolution?",
         "options": [
-          "Turn off private addresses on every network",
-          "Delete every saved Wi-Fi password",
+          "Change the Lab private-address mode to rotating and register today’s value",
+          "Keep the Staff entry and renew the Lab DHCP lease",
           "Use the Lab network's supported stable address and update its registration with IT"
         ],
         "answer": 2,
         "explanations": [
-          "Global changes undermine unrelated privacy settings.",
-          "Removing passwords is disruptive and does not align the allowlist.",
+          "A rotating identifier may change later. A permanent entry can then stop matching even if the phone and password are unchanged.",
+          "DHCP supplies an IP configuration after network access. It does not correct an allowlist matched against a different network’s Wi-Fi address.",
           "A network-specific stable address can meet the requirement while keeping other networks independent."
         ]
       }
@@ -3047,27 +3047,27 @@ window.ACADEMY.activities = [
         "prompt": "Which comparison narrows the fault?",
         "options": [
           "Compare internal name resolution and routing with an authorized known-good client",
-          "Reset all devices to factory defaults",
-          "Change the home Wi-Fi name"
+          "Compare the speed of two public websites with the VPN connected",
+          "Check whether the home router can resolve the public VPN gateway"
         ],
         "answer": 0,
         "explanations": [
           "The tunnel may be established while a route or DNS setting is missing.",
-          "Resets are costly and undirected.",
-          "The SSID name is unlikely to explain only internal DNS."
+          "Public throughput can reveal a broad slowdown. It does not test resolution or routing to the internal service that fails.",
+          "The client already established a tunnel. Resolving its public gateway does not test the corporate resolver or protected route."
         ]
       },
       {
         "prompt": "Internal IP connectivity succeeds; the expected name resolves only on a known-good client. What evidence belongs in the escalation?",
         "options": [
-          "The device's background image",
-          "Whether another browser has rounded tabs",
+          "A trace of the successful connection to the server’s IP address alone",
+          "The two clients’ Wi-Fi signal readings and internet throughput",
           "Effective VPN DNS servers, search domains, affected name and test time"
         ],
         "answer": 2,
         "explanations": [
-          "It does not affect DNS.",
-          "Visual browser settings do not explain system resolution.",
+          "The IP result is useful supporting evidence, but alone it omits how the failing client resolves the name compared with the working client.",
+          "Those measures can explain broad transport problems. They do not capture the observed difference in internal name resolution.",
           "This handoff narrows the fault to resolver policy or its application."
         ]
       }
@@ -3475,28 +3475,28 @@ window.ACADEMY.activities = [
         "prompt": "Why is the first test ambiguous?",
         "options": [
           "It may have used Ethernet",
-          "Ping measures Wi-Fi signal strength",
-          "A successful ping proves every app works"
+          "The test establishes the Wi-Fi radio was associated with the access point",
+          "The test proves the wireless route was preferred over the dock"
         ],
         "answer": 0,
         "explanations": [
           "Identify which interface and path carried the test traffic.",
-          "Ping checks reachability and latency, not radio strength.",
-          "ICMP success does not validate application-layer services."
+          "A reply confirms a reachable path but does not identify the interface carrying the request.",
+          "A successful reply contains no proof of service preference. Inspect the selected path or isolate interfaces."
         ]
       },
       {
         "prompt": "You confirm the failed path is Wi-Fi. What would you capture next?",
         "options": [
-          "Every employee's login password",
+          "An Ethernet link report from the dock after reconnecting it",
           "Wireless Diagnostics near the incident, with location, time and SSID",
-          "An unrelated iCloud invoice"
+          "A single internet throughput result from a working desk"
         ],
         "answer": 1,
         "explanations": [
-          "Credentials are unnecessary for this capture.",
+          "That can diagnose a dock issue. Capturing it after reconnection would miss the confirmed failing wireless path.",
           "These details help correlate nearby interference and association or connection problems.",
-          "Billing data does not describe the radio link."
+          "This supplies a useful baseline but captures neither radio conditions nor the time and network of the original dropout."
         ]
       }
     ],
@@ -3721,29 +3721,29 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which first test isolates the upstream path?",
         "options": [
-          "Reinstall the laptop immediately",
+          "Test whether the laptop can reach the iPhone’s hotspot gateway",
           "Test new web content on the iPhone over cellular alone",
-          "Change the laptop name"
+          "Try a second laptop using the same hotspot password"
         ],
         "answer": 1,
         "explanations": [
-          "Reinstallation does not establish upstream availability.",
+          "This checks the local tethering link. The question asks whether the iPhone itself has a working connection to the carrier.",
           "The client depends on the host's cellular data path.",
-          "The computer name does not create data service."
+          "A second client helps separate host and client issues, but it still depends on the same unknown cellular connection."
         ]
       },
       {
         "prompt": "The iPhone also fails over cellular. Next check?",
         "options": [
           "The selected data line, active plan, coverage and carrier support",
-          "The laptop's display resolution",
-          "The iPhone's AirDrop receiving contacts"
+          "Confirm whether the laptop qualifies for Instant Hotspot",
+          "Check whether a second laptop supports the hotspot’s Wi-Fi band"
         ],
         "answer": 0,
         "explanations": [
           "These determine upstream cellular availability and tethering eligibility.",
-          "Resolution does not affect cellular service.",
-          "AirDrop discovery is separate from the carrier path."
+          "Instant Hotspot simplifies joining. The iPhone’s independent cellular test already failed, so client discovery is downstream of the current problem.",
+          "Band compatibility matters when a client cannot join. It cannot explain the host iPhone failing to use cellular data on its own."
         ]
       }
     ],
@@ -3930,28 +3930,28 @@ window.ACADEMY.activities = [
       {
         "prompt": "How do you begin?",
         "options": [
-          "Override the launch block immediately",
+          "Start by reviewing the user’s permissions for the Documents folder",
           "Collect the exact warning and verify the approved distribution source and version",
-          "Disable security software for all Macs"
+          "Treat the warning as an app crash and search for a matching crash report"
         ],
         "answer": 1,
         "explanations": [
-          "This bypasses the evidence that prompted the ticket.",
+          "File access can matter once the tool runs. A first-launch trust alert calls for checking the distribution source and precise warning first.",
           "Different warnings can reflect trust, integrity or known malware. Verify provenance first.",
-          "A fleet-wide change is disproportionate."
+          "Crash reports help after a process starts and fails. A trust block can prevent the replacement from launching at all."
         ]
       },
       {
         "prompt": "The vendor provides a current, approved notarized build. What does notarization establish?",
         "options": [
-          "That the application gets permanent access to all files",
-          "That the software can never contain malware",
+          "That the user downloaded the replacement from the organization’s approved portal",
+          "That the submitted build received App Store editorial review",
           "That Apple checked the submitted build for known malicious content"
         ],
         "answer": 2,
         "explanations": [
-          "Privacy controls continue to apply.",
-          "A scan cannot guarantee future behavior.",
+          "Notarization concerns the submitted build. The help desk still needs to verify which source supplied this particular download.",
+          "Developer ID software distributed independently can be notarized. That automated check has a different scope from App Store review.",
           "It is one trust signal for that build; retain other layers of protection."
         ]
       }
@@ -4285,28 +4285,28 @@ window.ACADEMY.activities = [
         "prompt": "Which comparison is the strongest first step?",
         "options": [
           "Check the failing app's microphone permission and selected input",
-          "Replace the microphone",
-          "Change the display profile"
+          "Test whether the work account can place a video call from another device",
+          "Compare microphone performance with a different external headset"
         ],
         "answer": 0,
         "explanations": [
           "Another app already captured audio; check the affected app's access and input path.",
-          "Replacement skips evidence that the hardware works.",
-          "Display color profiles do not affect microphone access."
+          "This may reveal a broader service issue. The observed difference between local apps first calls for inspecting the failing app’s access and input.",
+          "A hardware comparison is useful if more than one app fails or the problem follows a headset. Start with the known working input and the affected app."
         ]
       },
       {
         "prompt": "The permission is correct but the app selected a disconnected headset. How do you finish?",
         "options": [
-          "Delete every permission on the Mac",
+          "Verify audio by recording again in the already working app",
           "Confirm a live test with the intended input and leave other permissions intact",
-          "Escalate to the carrier"
+          "Reopen the app and check that the microphone permission still reads Allowed"
         ],
         "answer": 1,
         "explanations": [
-          "Global resets add new variables.",
+          "This reconfirms baseline hardware behavior, but it does not prove that the affected app now uses the intended input.",
           "A live test validates the user's task on the relevant input.",
-          "The issue is local audio routing."
+          "Permission was already correct. A readout alone cannot verify a signal from the newly selected microphone."
         ]
       }
     ],
@@ -4523,27 +4523,27 @@ window.ACADEMY.activities = [
         "prompt": "Which fact do you need first?",
         "options": [
           "Whether a supported volume-unlock credential or current escrowed recovery key is available",
-          "The number of Safari tabs",
-          "The old device wallpaper"
+          "Whether the administrator can reset the employee’s password after logging into macOS",
+          "Whether the employee can sign in to the organization’s web identity portal"
         ],
         "answer": 0,
         "explanations": [
           "Volume unlock has its own authorization requirements.",
-          "Open tabs do not supply an unlock credential.",
-          "Wallpaper is unrelated."
+          "Normal account administration takes place after the system is accessible. It does not establish that this administrator can unlock the startup volume.",
+          "A valid work identity helps verify the user but is not itself proof of an authorized FileVault unlock method."
         ]
       },
       {
         "prompt": "The service desk verifies the user's identity and has an authorized recovery workflow. What should go in the case record?",
         "options": [
-          "The full recovery key",
-          "The user's replacement password",
+          "A transcript of every recovery prompt, including the credential entered",
+          "A note that the platform supports recovery, without recording the outcome",
           "The method used, outcome and follow-up, excluding recovery secrets"
         ],
         "answer": 2,
         "explanations": [
-          "The key is a sensitive recovery credential.",
-          "A user's password should not be captured in the ticket.",
+          "A transcript may include sensitive material. Record milestones and results without recording the recovery credential.",
+          "Supported capability is background information. The next technician needs to know what was actually tried, whether the user regained access, and what remains.",
           "Document the method and evidence while keeping credentials in their approved system."
         ]
       }
@@ -4811,29 +4811,29 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which managed action best matches that goal?",
         "options": [
-          "Release the serial from organization inventory",
+          "Enable user-linked Activation Lock as the primary recovery action",
           "Use Managed Lost Mode and a return message",
-          "Erase the device first"
+          "Send a standard remote lock and ask staff to identify the asset later"
         ],
         "answer": 1,
         "explanations": [
-          "Release changes organizational assignment and does not locate the device.",
+          "Activation Lock deters unauthorized reactivation. It does not provide the managed return message or lost-device recovery workflow requested here.",
           "Lost Mode can lock, display contact information and support authorized location requests.",
-          "An erase discards data."
+          "A standard lock can secure access. Managed Lost Mode also supports a custom return message and authorized location requests for this supervised iPad."
         ]
       },
       {
         "prompt": "A teacher finds the iPad. Who ends the managed lock?",
         "options": [
           "An authorized management administrator",
-          "Any student who knows the school Wi-Fi password",
-          "The person who changes the Home Screen wallpaper"
+          "The teacher who knows the iPad’s normal unlock passcode",
+          "The employee who originally signed in to their personal Find My account"
         ],
         "answer": 0,
         "explanations": [
           "The management service disables Managed Lost Mode after recovery.",
-          "A Wi-Fi credential is not authority to release the lock.",
-          "Wallpaper does not affect the managed state."
+          "A normal passcode unlocks the device in ordinary use. Managed Lost Mode must be disabled through the management service.",
+          "Personal Lost Mode and Managed Lost Mode use different authorities. This lock was imposed by the organization’s service."
         ]
       }
     ],
@@ -5050,28 +5050,28 @@ window.ACADEMY.activities = [
       {
         "prompt": "What should accompany a model-appropriate sysdiagnose capture?",
         "options": [
-          "Only the company logo",
+          "A screenshot of the normal Wi-Fi indicator taken after the event",
           "Time including time zone, build, reproduction steps and network context",
-          "The employee's Apple Account password"
+          "The device model and current carrier name without an incident time"
         ],
         "answer": 1,
         "explanations": [
-          "The logo provides no diagnostic context.",
+          "The screenshot may show recovery, but it cannot locate the brief outage within the diagnostic archive.",
           "These details let analysts locate the event in the collected evidence.",
-          "Passwords are unnecessary and should remain private."
+          "Those describe the device but leave an analyst unable to correlate a particular failure with the logs."
         ]
       },
       {
         "prompt": "An archive appears under View Analytics Logs. What is the appropriate handoff?",
         "options": [
-          "Publish the entire archive to a public code repository",
-          "Send it to everyone in the organization",
+          "Send the newest archive with no timestamp or description",
+          "Send only a screenshot of the archive name and close the incident",
           "Use the approved restricted case channel with the event details"
         ],
         "answer": 2,
         "explanations": [
-          "Diagnostic archives can contain identifying details.",
-          "Broadcasting exceeds the support purpose.",
+          "The newest archive might cover a different occurrence. The analyst needs the matching capture and event context.",
+          "The name can identify the capture. It does not provide the collected evidence the authorized investigator requested.",
           "Limit access to the team investigating this incident."
         ]
       }
@@ -5218,28 +5218,28 @@ window.ACADEMY.activities = [
         "prompt": "What establishes whether the Mac sees the device at the bus level?",
         "options": [
           "System Information's USB or Thunderbolt hardware tree",
-          "Safari History",
-          "The FileVault setting on a different Mac"
+          "Disk Utility’s list of mounted volumes",
+          "Finder’s external-disks visibility preference"
         ],
         "answer": 0,
         "explanations": [
           "The relevant bus tree shows enumeration before you investigate mounting.",
-          "Web history does not show attached hardware.",
-          "Another computer's encryption state is unrelated."
+          "That list answers a storage-layer question. An unmounted or unrecognized filesystem may leave the USB or Thunderbolt device visible at the bus level.",
+          "This can explain a hidden mounted disk. It cannot establish whether the Mac detected the underlying hardware connection."
         ]
       },
       {
         "prompt": "The drive appears in System Information. What do you inspect next?",
         "options": [
-          "Whether changing the wallpaper reveals it",
+          "Change Finder’s sidebar preferences before checking the mount state",
           "Disk Utility's device and volume visibility, without erasing it",
-          "A new cellular plan"
+          "Collect Apple Diagnostics results for the internal storage controller first"
         ],
         "answer": 1,
         "explanations": [
-          "Finder visibility depends on storage, mounting and settings.",
+          "Sidebar preferences are relevant once a volume is mounted. Bus detection alone does not establish that macOS has a volume it can display.",
           "Check whether macOS sees a disk and mountable volume; preserve data before attempting repair.",
-          "Cellular service is independent of a USB disk."
+          "A hardware test can help if there is evidence of a wider failure. First determine whether macOS sees a usable volume on this specific external device."
         ]
       }
     ],
@@ -5489,14 +5489,14 @@ window.ACADEMY.activities = [
       {
         "prompt": "Which evidence would help connect the app to this behavior?",
         "options": [
-          "The user's preferred desktop color",
-          "The name of the Wi-Fi router",
+          "The app’s total CPU time since it started",
+          "The Mac’s battery usage history for the previous day",
           "The Preventing Sleep column in Activity Monitor's Energy view during the issue"
         ],
         "answer": 2,
         "explanations": [
-          "Appearance settings do not answer the process question.",
-          "The router name does not identify a local sleep assertion.",
+          "CPU time shows cumulative work. It does not show whether the app currently holds an idle-sleep assertion.",
+          "Historical energy use helps investigate power consumption, but it does not identify which process is preventing idle sleep during the event.",
           "This identifies a process currently preventing idle sleep."
         ]
       },
@@ -5504,14 +5504,14 @@ window.ACADEMY.activities = [
         "prompt": "The export app is marked Yes and a project is still rendering. What do you do?",
         "options": [
           "Ask the user to finish or pause the job safely, then repeat the sleep test",
-          "Force Quit immediately",
-          "Erase all Energy settings"
+          "Shorten the display sleep timer and watch whether the display goes dark",
+          "Relaunch the export app immediately and see whether it still appears in Activity Monitor"
         ],
         "answer": 0,
         "explanations": [
           "This tests causation without discarding an active job.",
-          "Terminating active work risks data loss.",
-          "A blanket reset adds variables without explaining the process."
+          "Display sleep and system idle sleep are different outcomes. A screen turning off would not verify that the export’s sleep assertion ended.",
+          "Relaunching could interrupt the active project. Mere process presence is weaker evidence than safely finishing or pausing the job and retesting sleep."
         ]
       }
     ],
