@@ -469,6 +469,18 @@ window.ACADEMY = {
             "source-791d420c77d680"
           ],
           "objectives": []
+        },
+        {
+          "title": "Let a trainer see what VoiceOver is reading",
+          "detail": "VoiceOver can keep its cursor with the keyboard focus or track the pointer. A sighted trainer can use a caption panel to see spoken output, or a braille panel to see the braille display. In VoiceOver Utility, Visuals → Panels and Menus controls their display and appearance. Ask the learner which view supports their task before changing the layout.",
+          "practice": "A trainee hears the correct control but their sighted instructor cannot follow along. Choose the panel that addresses the instructor’s request and explain why changing keyboard focus would address a different issue.",
+          "refs": [
+            "voiceover-vo15534",
+            "voiceover-vo15626",
+            "voiceover-unac078",
+            "voiceover-panels-and-menus-tab-cpvouviscap"
+          ],
+          "objectives": []
         }
       ]
     },
@@ -1747,7 +1759,7 @@ window.ACADEMY = {
           "detail": "A private Wi-Fi address identifies the device to its local wireless network. For protected internet browsing, iCloud Private Relay separates knowledge of a client’s original IP from its requested destination across two relays. A website can see a relay IP while the local network still uses its own Wi-Fi registration records. Apple’s technical overview explains that local and private servers can be contacted directly.",
           "practice": "Safari shows an unexpected public-facing IP, yet an internal printer is reachable over Wi-Fi. Which evidence belongs to the local network, and which evidence belongs to the internet browsing path?",
           "refs": [
-            "source-e3173fa2e91428"
+            "ref-b1799c6d2a9c"
           ],
           "objectives": [
             "sup200-05",
@@ -3823,35 +3835,37 @@ window.ACADEMY = {
     }
   ],
   "scope": "Apple’s English course for iOS 27, iPadOS 27 and macOS 27 has 26 articles in 10 chapters. The 19 technical articles state 74 learning objectives. Foundation and exam articles have their own topic readings. Each technical objective links to Apple and Academy practice.",
-  "referenceScope": "The index starts with every October 2026 Apple Platform Support page and the Apple-hosted course readings. It follows article-body links recursively for the named support skills, de-duplicates article IDs, and records the reason an outbound link is followed or excluded. Global navigation, version pickers, accessory-only guides and developer implementation details are outside the syllabus. Unavailable pages could have further links that this audit could not inspect. Source sections open in the original Apple documents. The reading tracker, guide notes and activities record different kinds of study.",
+  "referenceScope": "Every guide page and Apple-hosted course reading starts the audit. Article-body links are followed recursively while they address the named device-support skills. Repeated article IDs, non-Apple destinations, navigation and off-topic tasks have recorded dispositions. The depth shown is the shortest reference path from an original reading. An unavailable article may contain additional links that could not be inspected. Linked-only resources are service portals or separate courses. The public curriculum uses original practice and explanations with links to Apple’s full text. The scoped audit contains 2021 distinct resources. 2012 supplied readable material and 9 are service or training links. Source sections open in the original Apple documents. The reading tracker, guide notes and activities record different kinds of study.",
   "referenceStats": {
     "guidePages": 89,
     "courseGuideSeeds": 209,
-    "indexedTotal": 2116,
-    "sourcesOpened": 2059,
-    "unavailable": 49,
-    "linkedOnly": 8,
+    "indexedTotal": 2021,
+    "sourcesOpened": 2012,
+    "linkedOnly": 9,
+    "unavailable": 0,
     "pending": 0,
+    "frontierClosed": true,
     "depths": {
       "0": 209,
-      "1": 762,
-      "2": 554,
-      "3": 330,
-      "4": 145,
-      "5": 65,
-      "6": 39,
-      "7": 11,
+      "1": 766,
+      "2": 558,
+      "3": 296,
+      "4": 128,
+      "5": 43,
+      "6": 14,
+      "7": 6,
       "8": 1
     },
     "maxDepth": 8,
-    "frontierClosed": true,
+    "deduplicatedAliases": 44,
     "decisions": {
-      "duplicate": 7229,
-      "follow": 2040,
-      "outside": 9668,
-      "unavailable": 122,
-      "linked": 10
-    }
+      "duplicate": 7016,
+      "follow": 2141,
+      "outside": 9331,
+      "linked": 20
+    },
+    "observedEdges": 18508,
+    "evidenceSections": 11614
   },
   "studyTrails": [
     {
@@ -3996,6 +4010,23 @@ window.ACADEMY = {
         "https://support.apple.com/guide/platform-support/assist-users-maximize-accessibility-features-sup2f2d00706/web",
         "https://support.apple.com/guide/mac-help/mchl67c83f41",
         "https://support.apple.com/guide/voiceover"
+      ]
+    },
+    {
+      "title": "Trace Mac fundamentals to VoiceOver panels",
+      "section": "Accessibility",
+      "scenario": "A trainer needs to see what VoiceOver is announcing during a keyboard demonstration. Follow the route from the course reading to the panel controls. Each step opens a source record with its reading notes and Apple link.",
+      "prompt": "Which setting makes speech visible to the trainer, and which setting controls whether keyboard focus follows the VoiceOver cursor?",
+      "resources": [
+        "mac-help-mchl110b00b7",
+        "guide-voiceover",
+        "voiceover-vo28030",
+        "voiceover-vo14096",
+        "voiceover-vo2681",
+        "voiceover-vo15534",
+        "voiceover-vo15626",
+        "voiceover-unac078",
+        "voiceover-panels-and-menus-tab-cpvouviscap"
       ]
     }
   ]
