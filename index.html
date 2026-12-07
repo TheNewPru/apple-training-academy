@@ -1,17 +1,54 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple Device Support | Training Academy</title><style>body{font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#f3f5f8;color:#182338;margin:0}header{background:#14243d;color:white;padding:32px max(5%,calc((100% - 1100px)/2));}header small{color:#9bd4ff;letter-spacing:2px}h1{margin:12px 0;font-size:32px}main{max-width:1100px;margin:auto;padding:24px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ec;border-radius:16px;padding:22px;margin-bottom:16px}.card h3{margin:8px 0}button,select{font:inherit;border-radius:9px;padding:11px 15px;border:1px solid #b7c6d8;background:white;color:#14243d;cursor:pointer}button.primary{background:#145ca8;color:white;border:0}button:hover{filter:brightness(.95)}progress{width:100%;height:14px;accent-color:#145ca8}textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;padding:10px;border:1px solid #b7c6d8;border-radius:8px}label.option{display:block;padding:12px;border:1px solid #dce3ec;border-radius:8px;margin:8px 0} .muted{color:#52647b} .tag{font-size:12px;letter-spacing:1px;color:#145ca8;font-weight:bold}#feedback{white-space:pre-wrap;background:#edf4fc;padding:15px;border-radius:9px;margin-top:12px}a{color:#145ca8}footer{padding:20px;text-align:center;color:#52647b} [hidden]{display:none!important}</style><header><small>SUP-2027 • INDEPENDENT STUDY</small><h1>Apple Device Support Training Academy</h1><div>Practice. Troubleshoot. Explain. Master.</div></header><main><section><h2>Your mastery dashboard</h2><div id="stats"></div><progress id="bar" max="100" value="0"></progress><p class="muted">Completion measures activity progress, not official exam readiness. Self-assessed mastery is tracked separately.</p><button onclick="exportData()">Export progress</button> <button onclick="document.getElementById('import').click()">Import progress</button><input id="import" type="file" accept="application/json" hidden></section><h2>Training divisions</h2><div class="grid" id="cards"></div><section id="lesson" hidden><div class="tag" id="category"></div><h2 id="title"></h2><p id="scenario"></p><div id="choices"></div><label for="notes">Your reasoning / lab observations</label><textarea id="notes"></textarea><p><button class="primary" onclick="check()">Check / reveal guidance</button> <button onclick="complete()">Mark completed</button></p><div id="feedback" hidden></div><p><label>Self-assessed mastery: <select id="mastery" onchange="saveMastery()"><option value="0">0 — Unexplored</option><option value="1">1 — Familiar</option><option value="2">2 — Understanding</option><option value="3">3 — Application</option><option value="4">4 — Troubleshooting</option><option value="5">5 — Can teach</option></select></label></p><button onclick="next()">Next activity</button></section><section><h2>Official reference library</h2><p><a href="https://it-training.apple.com/" target="_blank">Apple IT Training</a> · <a href="https://support.apple.com/guide/deployment/welcome/web" target="_blank">Apple Platform Deployment</a> · <a href="https://support.apple.com/guide/security/welcome/web" target="_blank">Apple Platform Security</a> · <a href="https://support.apple.com/" target="_blank">Apple Support</a></p><p class="muted">Starter curriculum; not an official Apple course. Simulations do not connect to real MDM systems. Labs are observational and avoid destructive changes.</p></section></main><footer>Independent training • Progress stored locally in this browser</footer><script>
-const data=[
-['MDM Simulator','Orchard Technologies: enrollment','A company-owned Mac must enroll during Setup Assistant, with nonremovable management and no hands-on IT setup. Which method?',['User Enrollment','Account-driven Device Enrollment','Automated Device Enrollment','Profile-based Device Enrollment'],2,'Automated Device Enrollment supports this workflow when the device is assigned to the MDM service and enrollment settings require management. Memory: automated = organization-owned, assigned, setup-time.'],
-['MDM Simulator','Device assignment','A newly purchased Mac appears in organizational inventory but does not receive the intended enrollment configuration. What should you check first?',['FileVault recovery key','Assignment to the correct MDM service and enrollment configuration','Screen Time','AirDrop'],1,'Check assignment and the MDM enrollment configuration before troubleshooting unrelated settings.'],
-['MDM Simulator','APNs and DDM','Explain how an MDM service can notify a device and how declarative management differs from traditional command-driven management.',[],null,'APNs signals the device to contact its MDM service; management communication uses HTTPS. DDM lets devices apply declarations and report status proactively. Memory: APNs rings; HTTPS delivers; DDM acts.'],
-['Help Desk','Missing corporate app','An employee reports that a required app is missing on a managed Mac. Internet works. What is your best initial action?',['Erase the Mac','Disable SIP','Check enrollment, app assignment and management status','Replace the router'],2,'Verify management status and app assignment, licensing and installation status before making disruptive changes.'],
-['Help Desk','Wi-Fi troubleshooting','An iPad connects to Wi-Fi but cannot load websites. Describe your diagnostic sequence.',[],null,'Determine scope, test another device and network, inspect IP/router/DNS information where available, check VPN or filtering, and escalate based on evidence. Avoid resetting everything first.'],
-['Virtual Labs','Inspect Mac enrollment','On your Mac, open Terminal and run profiles status -type enrollment. Record the result. Do not change enrollment.',[],null,'This command reports enrollment status, including whether enrollment is via automated enrollment and whether MDM enrollment exists. Output varies by system.'],
-['Virtual Labs','Inspect FileVault','On your Mac, run fdesetup status in Terminal. Compare the result with System Settings > Privacy & Security > FileVault. Do not change the setting.',[],null,'Both checks help establish whether FileVault is enabled. On Apple silicon, hardware-backed storage encryption exists even when FileVault is off; FileVault adds credential-based protection.'],
-['Apple Detective','Storage mystery','A Mac has little free space. The user says deleting a few files did not solve it. What evidence would you collect?',[],null,'Inspect Storage settings, available space, large files, backups and snapshots. Distinguish reclaimable space from actual user data. Do not delete system files blindly.'],
-['Apple Detective','Startup problem','An Apple silicon Mac will not start normally. How do you access startup options?',['Hold Option during power-on','Hold the power button until startup options appear','Press F8','Hold Shift only'],1,'Shut down, then press and hold power until startup options appear. From there, Options provides access to recovery.'],
-['Instructor Classroom','Teach FileVault','Explain FileVault to a new technician, including why it matters on Apple silicon and the role of recovery keys.',[],null,'Cover credential-bound protection, startup authentication, recovery methods, and the importance of secure recovery key handling. Distinguish hardware encryption from FileVault protection.'],
-['Instructor Classroom','Teach enrollment','Explain User Enrollment versus Device Enrollment versus Automated Device Enrollment in plain English.',[],null,'User Enrollment emphasizes privacy and separation for personally owned devices. Device Enrollment manages more of the device. Automated Device Enrollment streamlines organizational device setup and supports supervision and required enrollment.'],
-['Apple Challenges','Spot the mistake','A technician says: APNs carries all MDM commands and app packages directly to the device. Is this accurate?',['True','False'],1,'False. APNs is a notification mechanism; the device communicates with the management service over HTTPS.'],
-['Apple Challenges','Security comparison','Which technology protects designated system files even against ordinary root processes?',['FileVault','Gatekeeper','System Integrity Protection','Time Machine'],2,'SIP restricts modification of protected system resources. FileVault protects data at rest; Gatekeeper evaluates software trust; Time Machine provides backups.']];
-let state={done:{},notes:{},mastery:{},answers:{}},idx=0;try{state=JSON.parse(localStorage.getItem('academy-v1'))||state}catch(e){};function save(){try{localStorage.setItem('academy-v1',JSON.stringify(state))}catch(e){document.getElementById('stats').textContent='Local storage unavailable; export progress before closing.'}render()}function render(){let n=Object.keys(state.done).filter(k=>state.done[k]).length;document.getElementById('stats').textContent=`${n} of ${data.length} activities completed • ${Math.round(n/data.length*100)}%`;document.getElementById('bar').value=n/data.length*100;let groups=[...new Set(data.map(d=>d[0]))];document.getElementById('cards').innerHTML=groups.map(g=>{let ids=data.map((d,i)=>d[0]===g?i:-1).filter(i=>i>=0);return `<div class="card"><div class="tag">TRAINING DIVISION</div><h3>${g}</h3><p class="muted">${ids.filter(i=>state.done[i]).length} / ${ids.length} completed</p>${ids.map(i=>`<p><button onclick="openLesson(${i})">${state.done[i]?'✓ ':''}${data[i][1]}</button></p>`).join('')}</div>`}).join('')}
-function openLesson(i){idx=i;let d=data[i];document.getElementById('lesson').hidden=false;document.getElementById('category').textContent=d[0];document.getElementById('title').textContent=d[1];document.getElementById('scenario').textContent=d[2];document.getElementById('choices').innerHTML=d[3].map((v,j)=>`<label class="option"><input type="radio" name="answer" value="${j}" ${state.answers[i]===j?'checked':''} onchange="state.answers[idx]=${j};save()"> ${v}</label>`).join('');document.getElementById('notes').value=state.notes[i]||'';document.getElementById('mastery').value=state.mastery[i]||0;document.getElementById('feedback').hidden=true;document.getElementById('lesson').scrollIntoView({behavior:'smooth'})}document.getElementById('notes').oninput=e=>{state.notes[idx]=e.target.value;save()};function check(){let d=data[idx],f=document.getElementById('feedback');if(d[4]!==null&&state.answers[idx]===undefined){f.textContent='Select an answer first.'}else{f.textContent=(d[4]===null?'Compare your reasoning with this guidance:':state.answers[idx]===d[4]?'Correct.':'Review the correct answer: '+d[3][d[4]])+'\n\n'+d[5]}f.hidden=false}function complete(){state.done[idx]=true;save()}function saveMastery(){state.mastery[idx]=+document.getElementById('mastery').value;save()}function next(){openLesson((idx+1)%data.length)}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='academy-progress.json';a.click();URL.revokeObjectURL(a.href)}document.getElementById('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!['done','notes','mastery','answers'].every(k=>s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])))throw Error();state=s;save();document.getElementById('lesson').hidden=true}catch(e){alert('Invalid progress file.')}};render();</script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#102944" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-title" content="Training Academy" />
+    <title>Apple Device Support · Training Academy</title>
+    <link rel="stylesheet" href="v2/academy.css" />
+    <script defer src="v2/curriculum.js"></script>
+    <script defer src="v2/practice.js"></script>
+    <script defer src="v2/readings.js"></script>
+    <script defer src="v2/academy.js"></script>
+  </head>
+  <body>
+    <a href="#content" class="skip">Skip to content</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#home" aria-label="Training Academy home"
+          ><span class="mark" aria-hidden="true">▱</span> Training Academy</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#home">Dashboard</a><a href="#curriculum">Curriculum</a
+          ><a href="#practice">Practice</a><a href="#references">References</a
+          ><a href="#progress">Progress</a>
+        </nav>
+        <button
+          id="theme"
+          aria-label="Change color theme"
+          title="Change color theme"
+        >
+          ◐
+        </button>
+      </div>
+    </header>
+    <div id="notice" role="status"></div>
+    <main id="content" tabindex="-1"><p>Loading your academy…</p></main>
+    <footer>
+      <span>Training Academy</span
+      ><span>Independent study for Apple Device Support</span>
+    </footer>
+    <input id="file-input" type="file" accept=".json,application/json" hidden />
+    <noscript
+      ><p class="shell">
+        Turn on JavaScript to use the training activities and save your
+        progress.
+      </p></noscript
+    >
+  </body>
+</html>
